@@ -17,7 +17,7 @@
     },
     "overview-page": {
       "type": "page",
-      "title": "Overview & Gestures",
+      "title": "Overview and Gestures",
       "sections": [
         "overview-gestures-section",
         "switcher-section"
@@ -57,7 +57,7 @@
     },
     "overview-gestures-section": {
       "type": "section",
-      "title": "Window Overview & Touchpad Gestures",
+      "title": "Window Overview and Touchpad Gestures",
       "keys": [
         "enableTwoStageSwipe",
         "showWorkspaceBarInOverview"

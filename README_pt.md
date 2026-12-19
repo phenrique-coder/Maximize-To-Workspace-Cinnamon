@@ -1,8 +1,19 @@
 # Maximize to Workspace (Extensão para Cinnamon)
 
-[English](README.md)
+[![Licença: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Cinnamon](https://img.shields.io/badge/Cinnamon-5.4%20--%206.8-87cf3e.svg)](https://github.com/linuxmint/cinnamon)
+
+> **[Read in English](README.md)**
 
 Extensão para **Cinnamon / Muffin** (`maximize-to-workspace@phenrique-coder`) inspirada nas extensões do GNOME *Maximize Window Into New Workspace* e *ScreenToSpace*, que move automaticamente janelas maximizadas (e opcionalmente em tela cheia) para uma área de trabalho dedicada, devolvendo-as ao desmaximizar e removendo áreas temporárias vazias.
+
+## Capturas de Tela
+
+![Maximize to Workspace — Visão Geral das Configurações](screenshot.png)
+
+| Geral | Visão Geral e Gestos | Apps Ignorados |
+| :---: | :---: | :---: |
+| ![Geral](screenshots/settings-general.png) | ![Visão Geral e Gestos](screenshots/settings-overview-gestures.png) | ![Apps Ignorados](screenshots/settings-ignored-apps.png) |
 
 ## Recursos
 

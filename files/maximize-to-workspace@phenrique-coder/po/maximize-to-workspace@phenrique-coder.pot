@@ -130,11 +130,11 @@ msgid "Application (WM_CLASS)"
 msgstr ""
 
 #. settings-schema.json->overview-page->title
-msgid "Overview & Gestures"
+msgid "Overview and Gestures"
 msgstr ""
 
 #. settings-schema.json->overview-gestures-section->title
-msgid "Window Overview & Touchpad Gestures"
+msgid "Window Overview and Touchpad Gestures"
 msgstr ""
 
 #. settings-schema.json->switcher-section->title
