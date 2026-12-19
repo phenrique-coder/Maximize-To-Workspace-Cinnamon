@@ -1,0 +1,23 @@
+# Registro de Alterações
+
+Todas as alterações relevantes neste projeto serão documentadas neste arquivo.
+
+O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
+e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [1.0.0] - 2026-12-19
+
+### Adicionado
+- Lançamento inicial da extensão **Maximize to Workspace** (`maximize-to-workspace@phenrique-coder`) para Cinnamon 5.4 – 6.8.
+- Movimentação automática de janelas em maximização total (ignorando *tiling* lateral/quadrantes) para uma área de trabalho dedicada quando há outras janelas elegíveis.
+- Estratégia configurável de alocação de área de trabalho (`reuse-empty` ou `always-new`).
+- Toggle sincronizado bidirecionalmente com áreas de trabalho dinâmicas nativas do Muffin (`org.cinnamon.muffin dynamic-workspaces`).
+- Retorno automático para a área de trabalho original ao desmaximizar, retorno de foco ao fechar a janela e remoção de áreas vazias criadas pela extensão.
+- Suporte opcional a janelas em tela cheia (`handleFullscreen`) com transições suaves entre maximizado e tela cheia.
+- Controle de múltiplos monitores (`primaryMonitorOnly`) com verificação por monitor e respeito a `workspaces-only-on-primary` do Muffin.
+- Opção configurável para contar ou ignorar janelas minimizadas (`countMinimizedWindows`).
+- Gesto em 2 estágios com 3 dedos (`enableTwoStageSwipe`): deslizar para cima 1x abre a Visão de Janelas (`Overview`/`Scale`), deslizar para cima 2x abre Todas as Áreas de Trabalho (`Expo`); deslizar para baixo volta um estágio por vez (`Expo` → `Overview` → `Desktop`).
+- Barra clicável de áreas de trabalho no topo da Visão de Janelas (`showWorkspaceBarInOverview`) com botões de áreas, botão `+` e botão **Todas as Áreas** (`Expo`).
+- Toggle sincronizado bidirecionalmente para mostrar janelas de todas as áreas de trabalho no Alt+Tab (`altTabAllWorkspaces` ↔ `org.cinnamon alttab-switcher-show-all-workspaces`).
+- Widget `list` nativo do Cinnamon para blacklist de aplicativos por `WM_CLASS` (*case-insensitive*).
+- Tradução completa para Português do Brasil (`po/pt_BR.po`), `install.sh`, `package.sh` e workflows de CI/Release no GitHub Actions.

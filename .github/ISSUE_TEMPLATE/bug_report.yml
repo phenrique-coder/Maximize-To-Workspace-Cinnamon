@@ -1,0 +1,34 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Maximize to Workspace
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clearly describe what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open extension settings...
+        2. Maximize a window...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `cinnamon --version` and your Linux Mint release.
+      placeholder: "Linux Mint 22 / Cinnamon 6.8.7"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (`~/.xsession-errors` or Looking Glass)
+      render: shell

@@ -1,0 +1,74 @@
+name: Release Cinnamon Extension
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool info.json > /dev/null
+          python3 -m json.tool files/maximize-to-workspace@phenrique-coder/metadata.json > /dev/null
+          python3 -m json.tool files/maximize-to-workspace@phenrique-coder/settings-schema.json > /dev/null
+
+      - name: Validate JavaScript syntax
+        run: |
+          for f in files/maximize-to-workspace@phenrique-coder/extension.js files/maximize-to-workspace@phenrique-coder/lib/*.js; do
+            node --check "$f"
+          done
+
+      - name: Validate gettext catalogs
+        run: |
+          sudo apt-get update && sudo apt-get install -y gettext zip
+          for po in files/maximize-to-workspace@phenrique-coder/po/*.po; do
+            msgfmt --check -o /dev/null "$po"
+          done
+
+      - name: Verify tag matches metadata.json version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          META_VERSION="$(python3 -c "import json; print(json.load(open('files/maximize-to-workspace@phenrique-coder/metadata.json'))['version'])")"
+          if [ "$TAG_VERSION" != "$META_VERSION" ]; then
+            echo "Error: Git tag ($TAG_VERSION) does not match metadata.json version ($META_VERSION)"
+            exit 1
+          fi
+
+      - name: Build release archive
+        run: |
+          chmod +x package.sh
+          ./package.sh
+
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          python3 - "$TAG_VERSION" <<'EOF' > release_notes.md
+          import re, sys
+          version = sys.argv[1]
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          pattern = rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)"
+          m = re.search(pattern, text, re.M | re.S)
+          if m:
+              print(m.group(1).strip())
+          else:
+              print(f"Release v{version} of Maximize to Workspace (Cinnamon Extension).")
+          EOF
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Maximize to Workspace ${{ github.ref_name }}"
+          body_path: release_notes.md
+          files: dist/maximize-to-workspace@phenrique-coder-*.zip
+          draft: false
+          prerelease: false

@@ -1,0 +1,35 @@
+name: Validate Cinnamon Extension
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool info.json > /dev/null
+          python3 -m json.tool files/maximize-to-workspace@phenrique-coder/metadata.json > /dev/null
+          python3 -m json.tool files/maximize-to-workspace@phenrique-coder/settings-schema.json > /dev/null
+
+      - name: Validate JavaScript syntax
+        run: |
+          for f in files/maximize-to-workspace@phenrique-coder/extension.js files/maximize-to-workspace@phenrique-coder/lib/*.js; do
+            node --check "$f"
+            echo "Syntax OK: $f"
+          done
+
+      - name: Validate gettext translation catalogs
+        run: |
+          sudo apt-get update && sudo apt-get install -y gettext
+          for po in files/maximize-to-workspace@phenrique-coder/po/*.po; do
+            msgfmt --check -o /dev/null "$po"
+            echo "PO OK: $po"
+          done

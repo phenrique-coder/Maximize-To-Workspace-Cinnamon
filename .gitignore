@@ -1,0 +1,18 @@
+# Build / Release artifacts
+dist/
+*.zip
+*.tar.gz
+
+# Compiled gettext catalogs
+*.mo
+
+# Local planning notes
+plan/
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
