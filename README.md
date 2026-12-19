@@ -9,11 +9,13 @@ A **Cinnamon / Muffin** extension (`maximize-to-workspace@phenrique-coder`) insp
 
 ## Screenshots
 
-![Maximize to Workspace — Settings Overview](screenshot.png)
+![Maximize to Workspace — Light & Dark Modes](screenshot.png)
 
-| General | Overview and Gestures | Ignored Apps |
+| Screen | Light Mode | Dark Mode |
 | :---: | :---: | :---: |
-| ![General](screenshots/settings-general.png) | ![Overview and Gestures](screenshots/settings-overview-gestures.png) | ![Ignored Apps](screenshots/settings-ignored-apps.png) |
+| **General** | ![General Light](screenshots/general-light.png) | ![General Dark](screenshots/general-dark.png) |
+| **Overview and Gestures** | ![Overview and Gestures Light](screenshots/overview-gestures-light.png) | ![Overview and Gestures Dark](screenshots/overview-gestures-dark.png) |
+| **Ignored Apps** | ![Ignored Apps Light](screenshots/ignored-apps-light.png) | ![Ignored Apps Dark](screenshots/ignored-apps-dark.png) |
 
 ## Features
 

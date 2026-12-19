@@ -9,11 +9,13 @@ Extensão para **Cinnamon / Muffin** (`maximize-to-workspace@phenrique-coder`) i
 
 ## Capturas de Tela
 
-![Maximize to Workspace — Visão Geral das Configurações](screenshot.png)
+![Maximize to Workspace — Modos Claro e Escuro](screenshot.png)
 
-| Geral | Visão Geral e Gestos | Apps Ignorados |
+| Tela | Modo Claro | Modo Escuro |
 | :---: | :---: | :---: |
-| ![Geral](screenshots/settings-general.png) | ![Visão Geral e Gestos](screenshots/settings-overview-gestures.png) | ![Apps Ignorados](screenshots/settings-ignored-apps.png) |
+| **Geral** | ![Geral Claro](screenshots/general-light.png) | ![Geral Escuro](screenshots/general-dark.png) |
+| **Visão Geral e Gestos** | ![Visão Geral e Gestos Claro](screenshots/overview-gestures-light.png) | ![Visão Geral e Gestos Escuro](screenshots/overview-gestures-dark.png) |
+| **Apps Ignorados** | ![Apps Ignorados Claro](screenshots/ignored-apps-light.png) | ![Apps Ignorados Escuro](screenshots/ignored-apps-dark.png) |
 
 ## Recursos
 
