@@ -17,7 +17,7 @@
     },
     "overview-page": {
       "type": "page",
-      "title": "Overview & Gestures",
+      "title": "Overview and Gestures",
       "sections": [
         "overview-gestures-section",
         "switcher-section"
@@ -57,7 +57,7 @@
     },
     "overview-gestures-section": {
       "type": "section",
-      "title": "Window Overview & Touchpad Gestures",
+      "title": "Window Overview and Touchpad Gestures",
       "keys": [
         "enableTwoStageSwipe",
         "showWorkspaceBarInOverview"
@@ -97,8 +97,8 @@
   "removeEmptyWorkspace": {
     "type": "switch",
     "default": true,
-    "description": "Automatically remove empty workspaces created by this extension",
-    "tooltip": "Removes workspaces created by this extension once they become empty (never removes pre-existing user workspaces and always keeps at least 1 workspace)."
+    "description": "Automatically remove empty workspaces",
+    "tooltip": "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
   },
   "handleFullscreen": {
     "type": "switch",

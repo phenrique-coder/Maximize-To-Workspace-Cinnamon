@@ -12,7 +12,7 @@ e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Movimentação automática de janelas em maximização total (ignorando *tiling* lateral/quadrantes) para uma área de trabalho dedicada quando há outras janelas elegíveis.
 - Estratégia configurável de alocação de área de trabalho (`reuse-empty` ou `always-new`).
 - Toggle sincronizado bidirecionalmente com áreas de trabalho dinâmicas nativas do Muffin (`org.cinnamon.muffin dynamic-workspaces`).
-- Retorno automático para a área de trabalho original ao desmaximizar, retorno de foco ao fechar a janela e remoção de áreas vazias criadas pela extensão.
+- Retorno automático para a área de trabalho original ao desmaximizar, retorno de foco ao fechar a janela e remoção automática de áreas de trabalho que ficarem vazias (mantendo sempre pelo menos 1 área).
 - Suporte opcional a janelas em tela cheia (`handleFullscreen`) com transições suaves entre maximizado e tela cheia.
 - Controle de múltiplos monitores (`primaryMonitorOnly`) com verificação por monitor e respeito a `workspaces-only-on-primary` do Muffin.
 - Opção configurável para contar ou ignorar janelas minimizadas (`countMinimizedWindows`).

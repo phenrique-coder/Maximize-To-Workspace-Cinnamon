@@ -1,15 +1,28 @@
 # Maximize to Workspace (Cinnamon Extension)
 
-[Português (Brasil)](README_pt.md)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Cinnamon](https://img.shields.io/badge/Cinnamon-5.4%20--%206.8-87cf3e.svg)](https://github.com/linuxmint/cinnamon)
+
+> **[Leia em Português (pt-BR)](README_pt.md)**
 
 A **Cinnamon / Muffin** extension (`maximize-to-workspace@phenrique-coder`) inspired by GNOME's *Maximize Window Into New Workspace* and *ScreenToSpace* that automatically moves fully maximized (and optionally fullscreen) windows into a dedicated workspace, returns them on unmaximize, and cleans up empty temporary workspaces.
+
+## Screenshots
+
+![Maximize to Workspace — Light & Dark Modes](screenshot.png)
+
+| Screen | Light Mode | Dark Mode |
+| :---: | :---: | :---: |
+| **General** | ![General Light](screenshots/general-light.png) | ![General Dark](screenshots/general-dark.png) |
+| **Overview and Gestures** | ![Overview and Gestures Light](screenshots/overview-gestures-light.png) | ![Overview and Gestures Dark](screenshots/overview-gestures-dark.png) |
+| **Ignored Apps** | ![Ignored Apps Light](screenshots/ignored-apps-light.png) | ![Ignored Apps Dark](screenshots/ignored-apps-dark.png) |
 
 ## Features
 
 - **Smart dedicated workspace allocation:** Only moves a window when there is at least one other eligible window on the current workspace (if it is already alone, it stays put).
 - **Configurable workspace strategy:** Reuse an existing empty workspace (default) or always create a new workspace at the end.
 - **Native Muffin dynamic workspaces integration:** Includes a toggle synchronized bidirectionally with `org.cinnamon.muffin dynamic-workspaces`. Automatically adapts to Muffin's dynamic workspace lifecycle without conflicts, or creates/removes workspaces on demand when disabled.
-- **Automatic restore & cleanup:** Returns unmaximized windows to their original workspace (if it still exists), restores focus on window close, and removes only empty workspaces created by this extension (preserving pre-existing user workspaces and always keeping at least 1 workspace).
+- **Automatic restore & cleanup:** Returns unmaximized windows to their original workspace (if it still exists), restores focus on window close, and automatically removes empty workspaces (always keeping at least 1 workspace).
 - **Fullscreen support (optional):** Disabled by default; smoothly handles maximized ↔ fullscreen transitions inside a dedicated workspace.
 - **Tiling-safe:** Triggers only on full maximization (both horizontal and vertical), ignoring half-screen or quarter-screen tiling.
 - **Multi-monitor aware:** Primary monitor only by default; when enabled for all monitors, checks per-monitor occupancy and respects Muffin's `workspaces-only-on-primary`.
