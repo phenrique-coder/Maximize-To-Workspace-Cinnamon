@@ -5,7 +5,6 @@ var WorkspaceManager = class WorkspaceManager {
     constructor(uuid, settingsManager) {
         this._uuid = uuid;
         this._settingsManager = settingsManager;
-        this._createdWorkspaces = new Set();
     }
 
     _getWorkspaceManager() {
@@ -137,12 +136,7 @@ var WorkspaceManager = class WorkspaceManager {
         }
 
         Main._addWorkspace();
-        const createdWs = wsManager.get_workspace_by_index(wsManager.n_workspaces - 1);
-        if (createdWs) {
-            this._createdWorkspaces.add(createdWs);
-        }
-
-        return createdWs;
+        return wsManager.get_workspace_by_index(wsManager.n_workspaces - 1);
     }
 
     moveWindowToWorkspace(metaWindow, targetWorkspace, activate) {
@@ -174,7 +168,7 @@ var WorkspaceManager = class WorkspaceManager {
         return wsManager.get_active_workspace();
     }
 
-    cleanupWorkspaceIfCreated(workspace, excludeWindow) {
+    removeWorkspaceIfEmpty(workspace, excludeWindow) {
         if (!workspace || !this._settingsManager) {
             return false;
         }
@@ -184,16 +178,10 @@ var WorkspaceManager = class WorkspaceManager {
         }
 
         if (this._settingsManager.isDynamicWorkspacesEnabled()) {
-            this._createdWorkspaces.delete(workspace);
-            return false;
-        }
-
-        if (!this._createdWorkspaces.has(workspace)) {
             return false;
         }
 
         if (!this.isWorkspaceValid(workspace)) {
-            this._createdWorkspaces.delete(workspace);
             return false;
         }
 
@@ -206,17 +194,47 @@ var WorkspaceManager = class WorkspaceManager {
             return false;
         }
 
-        this._createdWorkspaces.delete(workspace);
         Main._removeWorkspace(workspace);
         return true;
     }
 
-    destroy() {
-        if (this._createdWorkspaces) {
-            this._createdWorkspaces.clear();
-            this._createdWorkspaces = null;
+    sweepEmptyWorkspaces(options) {
+        if (!this._settingsManager || !this._settingsManager.removeEmptyWorkspace) {
+            return;
         }
 
+        if (this._settingsManager.isDynamicWorkspacesEnabled()) {
+            return;
+        }
+
+        const includeActive = Boolean(options && options.includeActive);
+        const excludeWindow = (options && options.excludeWindow) ? options.excludeWindow : null;
+        const protectedWorkspace = (options && options.protectedWorkspace) ? options.protectedWorkspace : null;
+
+        const wsManager = this._getWorkspaceManager();
+        const activeWorkspace = wsManager.get_active_workspace();
+
+        for (let i = wsManager.n_workspaces - 1; i >= 0; i--) {
+            if (wsManager.n_workspaces <= 1) {
+                break;
+            }
+
+            const ws = wsManager.get_workspace_by_index(i);
+            if (!ws || ws === protectedWorkspace) {
+                continue;
+            }
+
+            if (!includeActive && ws === activeWorkspace) {
+                continue;
+            }
+
+            if (this.isWorkspaceEmpty(ws, excludeWindow)) {
+                Main._removeWorkspace(ws);
+            }
+        }
+    }
+
+    destroy() {
         this._settingsManager = null;
     }
 };

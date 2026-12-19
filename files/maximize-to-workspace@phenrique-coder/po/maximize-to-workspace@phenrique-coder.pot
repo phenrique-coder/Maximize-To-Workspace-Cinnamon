@@ -74,11 +74,11 @@ msgid "Synchronized with org.cinnamon.muffin dynamic-workspaces. When enabled, M
 msgstr ""
 
 #. settings-schema.json->removeEmptyWorkspace->description
-msgid "Automatically remove empty workspaces created by this extension"
+msgid "Automatically remove empty workspaces"
 msgstr ""
 
 #. settings-schema.json->removeEmptyWorkspace->tooltip
-msgid "Removes workspaces created by this extension once they become empty (never removes pre-existing user workspaces and always keeps at least 1 workspace)."
+msgid "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
 msgstr ""
 
 #. settings-schema.json->handleFullscreen->description

@@ -20,7 +20,7 @@ Extensão para **Cinnamon / Muffin** (`maximize-to-workspace@phenrique-coder`) i
 - **Alocação inteligente de área de trabalho:** Só move a janela quando existe outra janela elegível na área de trabalho atual (se já estiver sozinha, permanece ali).
 - **Estratégia configurável:** Reutiliza uma área de trabalho vazia existente (padrão) ou cria sempre uma nova no final.
 - **Integração com workspaces dinâmicos nativos do Muffin:** Toggle sincronizado bidirecionalmente com `org.cinnamon.muffin dynamic-workspaces`. Adapta-se automaticamente ao ciclo de vida dinâmico do Muffin sem conflitos ou gerencia criação/remoção sob demanda quando desativado.
-- **Retorno e limpeza automáticos:** Devolve janelas desmaximizadas para a área de trabalho original (se ainda existir), retorna o foco ao fechar a janela e remove apenas áreas vazias criadas pela própria extensão (preservando áreas pré-existentes do usuário e mantendo sempre no mínimo 1 área de trabalho).
+- **Retorno e limpeza automáticos:** Devolve janelas desmaximizadas para a área de trabalho original (se ainda existir), retorna o foco ao fechar a janela e remove automaticamente áreas de trabalho que ficarem vazias (mantendo sempre no mínimo 1 área de trabalho).
 - **Suporte a tela cheia (opcional):** Desativado por padrão; trata transições maximizado ↔ tela cheia na área dedicada sem criar áreas extras nem devolver a janela prematuramente.
 - **Compatível com *tiling*:** Dispara apenas em maximização total (horizontal + vertical), ignorando *tiling* lateral ou em quadrantes.
 - **Suporte a múltiplos monitores:** Apenas no monitor primário por padrão; quando ativado em todos os monitores, verifica janelas no mesmo monitor e respeita `workspaces-only-on-primary` do Muffin.

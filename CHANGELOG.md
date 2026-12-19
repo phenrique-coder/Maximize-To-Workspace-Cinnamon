@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automatic movement of fully maximized windows (ignoring side/corner tiling) to a dedicated workspace when other eligible windows are present.
 - Configurable target workspace strategy (`reuse-empty` or `always-new`).
 - Bidirectional integration toggle for native Muffin dynamic workspaces (`org.cinnamon.muffin dynamic-workspaces`).
-- Automatic return to original workspace on unmaximize, focus restoration on window close, and cleanup of empty workspaces created by the extension.
+- Automatic return to original workspace on unmaximize, focus restoration on window close, and automatic removal of empty workspaces (always keeping at least 1 workspace).
 - Optional fullscreen window handling (`handleFullscreen`) with smooth maximized ↔ fullscreen transitions.
 - Multi-monitor controls (`primaryMonitorOnly`) with per-monitor occupancy check and Muffin `workspaces-only-on-primary` support.
 - Configurable minimized window counting (`countMinimizedWindows`).
