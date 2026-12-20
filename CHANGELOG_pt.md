@@ -5,6 +5,11 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.2.0] - 2026-12-20
+
+### Adicionado
+- **Suporte a múltiplos idiomas (11 novas traduções):** Adicionados catálogos gettext completos (`po/*.po`) para Espanhol (`es`), Francês (`fr`), Alemão (`de`), Italiano (`it`), Russo (`ru`), Chinês Simplificado (`zh_CN`), Japonês (`ja`), Holandês (`nl`), Polonês (`pl`), Ucraniano (`uk`) e Português Europeu (`pt_PT`), além de Inglês (padrão) e Português do Brasil (`pt_BR`).
+
 ## [1.1.0] - 2026-12-20
 
 ### Adicionado
