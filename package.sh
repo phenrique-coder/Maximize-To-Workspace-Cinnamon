@@ -19,11 +19,17 @@ if command -v cjs >/dev/null 2>&1; then
     cjs -c "
 const Gio = imports.gi.Gio;
 const base = '${EXT_DIR}';
-for (const f of ['extension.js', 'lib/settingsManager.js', 'lib/workspaceManager.js', 'lib/windowTracker.js', 'lib/gestureManager.js', 'lib/overviewWorkspaceBar.js']) {
+for (const f of ['extension.js', 'lib/settingsManager.js', 'lib/workspaceManager.js', 'lib/windowTracker.js', 'lib/gestureManager.js', 'lib/overviewWorkspaceBar.js', 'lib/inputNavigationManager.js']) {
     const [, bytes] = Gio.File.new_for_path(base + '/' + f).load_contents(null);
     new Function(new TextDecoder('utf-8').decode(bytes));
 }
 "
+fi
+
+if command -v python3 >/dev/null 2>&1 && [[ -f "${EXT_DIR}/lib/x11InputHelper.py" ]]; then
+    echo "Validating Python helper syntax..."
+    python3 -m py_compile "${EXT_DIR}/lib/x11InputHelper.py"
+    rm -rf "${EXT_DIR}/lib/__pycache__"
 fi
 
 if command -v msgfmt >/dev/null 2>&1; then

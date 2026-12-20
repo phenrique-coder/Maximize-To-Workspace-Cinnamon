@@ -5,6 +5,16 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.3.0] - 2026-12-20
+
+### Adicionado
+- **Troca de área de trabalho com `Super + Scroll` (`enableSuperScrollWorkspace`):** Segure a tecla `Super` e gire a roda do mouse em qualquer lugar da tela para alternar entre áreas de trabalho sem rolar a janela abaixo do cursor, usando um helper leve X11 (`lib/x11InputHelper.py`).
+- **Toque duplo rápido na tecla `Super` para abrir a Visão de Janelas (`enableDoubleTapSuper`, `doubleTapSuperInterval`):** Pressione `Super` duas vezes rapidamente (configurável de 200 a 950 ms, padrão 450 ms) para exibir as janelas ativas na Visão de Janelas, fechando automaticamente o menu se tiver sido aberto no primeiro toque.
+- **Scroll do mouse na Visão de Janelas (`enableOverviewScrollWorkspace`):** Role a roda do mouse (ou rolagem suave) enquanto a Visão de Janelas estiver aberta para navegar suavemente entre as áreas de trabalho sem fechar a visão.
+- **Opções de direção do scroll e ciclo contínuo (`invertScrollDirection`, `wrapAroundWorkspaceScroll`):** Permite inverter a direção do scroll e opcionalmente voltar da última área de trabalho para a primeira (e vice-versa).
+- **Atalho de teclado opcional para alternar estágios de visão (`toggleOverviewStageShortcut`):** Alterna entre Área de Trabalho → Visão de Janelas → Todas as Áreas (Expo) → Área de Trabalho pelo teclado.
+- **Ações extras de mouse na barra de áreas do Overview:** Clique com o botão direito em uma miniatura para trocar de área mantendo a Visão de Janelas aberta; clique com o botão do meio em uma miniatura removível para fechar aquela área de trabalho.
+
 ## [1.2.0] - 2026-12-20
 
 ### Adicionado

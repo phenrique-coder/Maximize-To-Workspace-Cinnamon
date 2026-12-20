@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-20
+
+### Added
+- **Super + Mouse Scroll workspace switching (`enableSuperScrollWorkspace`):** Hold the `Super` key and scroll the mouse wheel anywhere on the screen to switch workspaces without leaking scroll events to the window underneath, powered by a lightweight X11 passive-grab helper (`lib/x11InputHelper.py`).
+- **Double-tap Super to open Window Overview (`enableDoubleTapSuper`, `doubleTapSuperInterval`):** Tap `Super` twice quickly (configurable 200–950 ms, default 450 ms) to open Window Overview showing active windows, automatically closing any menu opened on the first tap.
+- **Mouse scroll workspace switching inside Window Overview (`enableOverviewScrollWorkspace`):** Scroll the mouse wheel (or smooth-scroll) while Window Overview is open to navigate smoothly between workspaces without leaving Overview.
+- **Scroll direction & wrap-around options (`invertScrollDirection`, `wrapAroundWorkspaceScroll`):** Customize scroll direction and optionally wrap from the last workspace back to the first (and vice versa).
+- **Optional keyboard shortcut for 2-stage overview cycling (`toggleOverviewStageShortcut`):** Cycle Desktop → Window Overview → All Workspaces (Expo) → Desktop from the keyboard.
+- **Extra mouse actions on the Overview workspace bar:** Right-click a workspace thumbnail to preview/switch to it while keeping Window Overview open; middle-click a removable workspace thumbnail to close it.
+
 ## [1.2.0] - 2026-12-20
 
 ### Added
