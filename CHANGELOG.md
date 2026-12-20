@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-20
+
+### Added
+- **Drag & Drop windows in Window Overview:** Drag any window clone onto a workspace preview thumbnail in the top bar (or onto `+` to create a new workspace and move it there), with drop-target highlighting and instant removal of the dragged clone from the source workspace.
+- **Settings gear icon button in Overview bar:** Compact gear icon button on the right side of the Overview workspace bar to open extension settings directly.
+- **Configurable `+` workspace focus (`switchToNewWorkspaceOnAdd`):** Option in **Overview and Gestures** (disabled by default) to keep focus in the current workspace/Overview or switch immediately when creating a new workspace via `+`.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

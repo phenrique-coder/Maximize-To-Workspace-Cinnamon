@@ -28,7 +28,7 @@ Extensão para **Cinnamon / Muffin** (`maximize-to-workspace@phenrique-coder`) i
 - **Suporte a múltiplos monitores:** Apenas no monitor primário por padrão; quando ativado em todos os monitores, verifica janelas no mesmo monitor e respeita `workspaces-only-on-primary` do Muffin.
 - **Janelas minimizadas configuráveis:** Escolha se janelas minimizadas devem ser ignoradas (padrão) ou consideradas ao checar se a área está ocupada.
 - **Gesto em 2 estágios com 3 dedos (opcional):** Deslize para cima 1x para abrir a Visão de Janelas (`Overview`/`Scale`) e 2x para abrir Todas as Áreas de Trabalho (`Expo`); deslizar para baixo volta um estágio por vez (`Expo` → `Overview` → `Desktop`) acompanhando os dedos ao vivo.
-- **Barra de previews ao vivo na Visão de Janelas (opcional):** Exibe miniaturas clicáveis em tempo real de cada área de trabalho no topo da Visão de Janelas, com botão para remover área (`×`), criar nova área (`+`) e abrir **Todas as Áreas** (`Expo`).
+- **Barra de previews ao vivo na Visão de Janelas (opcional):** Exibe miniaturas clicáveis em tempo real de cada área de trabalho no topo da Visão de Janelas, com arrastar e soltar de janelas para as miniaturas ou `+`, botão para remover área (`×`), criação pelo `+` em segundo plano (foco configurável), **Todas as Áreas** (`Expo`) e botão de engrenagem para **Configurações**.
 - **Alt+Tab em todas as áreas de trabalho:** Toggle sincronizado bidirecionalmente com `org.cinnamon alttab-switcher-show-all-workspaces`.
 - **Blacklist de aplicativos (`WM_CLASS`):** Lista editável nativa nas Configurações do Cinnamon (comparação *case-insensitive*).
 
