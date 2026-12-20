@@ -2,11 +2,17 @@ name: Release Cinnamon Extension
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*.*.*"
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-cinnamon-extension
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -14,45 +20,69 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine target version and check if release is needed
+        id: version
+        run: |
+          META_VERSION="$(python3 -c "import json; print(json.load(open('files/maximize-to-workspace@phenrique-coder/metadata.json'))['version'])")"
+          TAG_NAME="v${META_VERSION}"
+
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG_VERSION="${GITHUB_REF_NAME#v}"
+            if [ "${TAG_VERSION}" != "${META_VERSION}" ]; then
+              echo "Error: Git tag (${TAG_VERSION}) does not match metadata.json version (${META_VERSION})"
+              exit 1
+            fi
+            echo "version=${META_VERSION}" >> "$GITHUB_OUTPUT"
+            echo "tag_name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          else
+            if git rev-parse -q --verify "refs/tags/${TAG_NAME}" >/dev/null; then
+              echo "Tag ${TAG_NAME} already exists; skipping automatic release."
+              echo "should_release=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "New version ${META_VERSION} detected on main; will create tag ${TAG_NAME} and publish release."
+              echo "version=${META_VERSION}" >> "$GITHUB_OUTPUT"
+              echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
 
       - name: Validate JSON files
+        if: steps.version.outputs.should_release == 'true'
         run: |
           python3 -m json.tool info.json > /dev/null
           python3 -m json.tool files/maximize-to-workspace@phenrique-coder/metadata.json > /dev/null
           python3 -m json.tool files/maximize-to-workspace@phenrique-coder/settings-schema.json > /dev/null
 
       - name: Validate JavaScript syntax
+        if: steps.version.outputs.should_release == 'true'
         run: |
           for f in files/maximize-to-workspace@phenrique-coder/extension.js files/maximize-to-workspace@phenrique-coder/lib/*.js; do
             node --check "$f"
           done
 
       - name: Validate gettext catalogs
+        if: steps.version.outputs.should_release == 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y gettext zip
           for po in files/maximize-to-workspace@phenrique-coder/po/*.po; do
             msgfmt --check -o /dev/null "$po"
           done
 
-      - name: Verify tag matches metadata.json version
-        run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          META_VERSION="$(python3 -c "import json; print(json.load(open('files/maximize-to-workspace@phenrique-coder/metadata.json'))['version'])")"
-          if [ "$TAG_VERSION" != "$META_VERSION" ]; then
-            echo "Error: Git tag ($TAG_VERSION) does not match metadata.json version ($META_VERSION)"
-            exit 1
-          fi
-
       - name: Build release archive
+        if: steps.version.outputs.should_release == 'true'
         run: |
           chmod +x package.sh
           ./package.sh
 
       - name: Extract release notes from CHANGELOG.md
+        if: steps.version.outputs.should_release == 'true'
         id: notes
         run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          python3 - "$TAG_VERSION" <<'EOF' > release_notes.md
+          python3 - "${{ steps.version.outputs.version }}" <<'EOF' > release_notes.md
           import re, sys
           version = sys.argv[1]
           text = open("CHANGELOG.md", encoding="utf-8").read()
@@ -65,9 +95,12 @@ jobs:
           EOF
 
       - name: Create GitHub Release
+        if: steps.version.outputs.should_release == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          name: "Maximize to Workspace ${{ github.ref_name }}"
+          tag_name: ${{ steps.version.outputs.tag_name }}
+          target_commitish: ${{ github.sha }}
+          name: "Maximize to Workspace ${{ steps.version.outputs.tag_name }}"
           body_path: release_notes.md
           files: dist/maximize-to-workspace@phenrique-coder-*.zip
           draft: false
