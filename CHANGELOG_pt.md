@@ -5,6 +5,13 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-20
+
+### Adicionado
+- **Arrastar e soltar (Drag & Drop) janelas na Visão de Janelas:** Arraste qualquer janela para a miniatura de outra área de trabalho na barra superior (ou para o botão `+` para criar uma nova área e movê-la direto para lá), com destaque no alvo e remoção imediata da janela na área de origem.
+- **Botão de engrenagem para configurações na barra do Overview:** Botão compacto com ícone de engrenagem no canto direito da barra para abrir as configurações da extensão diretamente.
+- **Foco configurável ao criar área pelo `+` (`switchToNewWorkspaceOnAdd`):** Opção na aba **Visão Geral e Gestos** (desativada por padrão) para criar novas áreas em segundo plano sem sair da área/visão atual ou alternar o foco imediatamente.
+
 ## [1.0.0] - 2026-12-19
 
 ### Adicionado
