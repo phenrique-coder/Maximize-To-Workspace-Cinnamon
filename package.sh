@@ -19,7 +19,7 @@ if command -v cjs >/dev/null 2>&1; then
     cjs -c "
 const Gio = imports.gi.Gio;
 const base = '${EXT_DIR}';
-for (const f of ['extension.js', 'lib/settingsManager.js', 'lib/workspaceManager.js', 'lib/windowTracker.js', 'lib/gestureManager.js', 'lib/overviewWorkspaceBar.js', 'lib/inputNavigationManager.js']) {
+for (const f of ['extension.js', 'lib/settingsManager.js', 'lib/workspaceManager.js', 'lib/windowTracker.js', 'lib/gestureManager.js', 'lib/overviewWorkspaceBar.js', 'lib/inputNavigationManager.js', 'lib/panelIndicatorManager.js']) {
     const [, bytes] = Gio.File.new_for_path(base + '/' + f).load_contents(null);
     new Function(new TextDecoder('utf-8').decode(bytes));
 }

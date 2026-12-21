@@ -5,6 +5,12 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.4.0] - 2026-12-21
+
+### Adicionado
+- **Seletor de áreas de trabalho no painel (`showWorkspacesInPanel`):** Opção para exibir um indicador compacto de áreas de trabalho (`1`, `2`, `3`...) no painel do Cinnamon, com destaque da área ativa, dicas com o nome da área, troca com um clique, remoção com clique do meio (respeitando áreas dinâmicas do Muffin) e navegação pela roda do mouse.
+- **Ícone na bandeja de aplicativos com menu rápido (`showTrayIcon`):** Opção para exibir o ícone da extensão na bandeja do painel, abrindo um menu rápido para alternar ou adicionar áreas de trabalho, abrir a Visão de Janelas ou Todas as Áreas (Expo) e acessar diretamente as Configurações da extensão.
+
 ## [1.3.0] - 2026-12-20
 
 ### Adicionado
