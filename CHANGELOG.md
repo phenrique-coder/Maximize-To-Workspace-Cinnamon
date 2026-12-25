@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-25
+
+### Added
+- **Full native Wayland session support (`Meta.is_wayland_compositor()`):** All mouse, keyboard, touchpad, panel, and window-tracking features now work natively on Wayland without spawning `x11InputHelper.py`.
+- **Native Wayland double-tap `Super` (`enableDoubleTapSuper`):** Hooks bare `Super_L` / `Super_R` bindings across standard Cinnamon menu applets (`menu@cinnamon.org`, `Cinnamenu@json`, custom bindings) with automatic fallback hotkeys when unbound, closing open popup menus cleanly via `global.menuStack` and opening Window Overview.
+- **Native Wayland `Super + Scroll` workspace switching (`enableSuperScrollWorkspace`):** Uses an on-demand transparent compositor scroll shield activated via `Meta.Backend` device tracking while `Super` is held (zero idle CPU polling), supporting both discrete mouse wheels and smooth touchpad scrolling without leaking scroll events to Wayland or XWayland windows underneath.
+- **Wayland application ID blacklist matching (`appBlacklist`):** Matches `xdg_toplevel` / reverse-DNS Wayland app IDs (`org.mozilla.firefox` ↔ `firefox`), `gtk_application_id`, `sandboxed_app_id`, and `.desktop` IDs alongside `WM_CLASS`.
+
+### Fixed
+- **Smooth scrolling on Wayland panel workspace switcher:** Added `Clutter.ScrollDirection.SMOOTH` delta accumulation and cooldown handling to the panel workspace indicator.
+- **Wayland async window startup detection:** Connected `Meta.Window` `shown` and `notify::wm-class` signals so Wayland apps launching already maximized or fullscreen are reliably detected once mapped.
+- **Popup menu closing with third-party menu applets:** Updated `_closeActivePanelMenus()` to close all active menus in `global.menuStack` (fixing `Cinnamenu@json` and custom panel applets on both Wayland and X11).
+- **Two-stage gestures with desktop animations disabled:** Added clean non-animated fallback in `TwoStageGestureManager` when `Main.animations_enabled` is false and fixed Expo-to-Overview gesture cancellation recovery.
+- **Hot-reloading `lib/*.js` modules via `ReloadXlet`:** Explicitly clear GJS sub-importer cache (`clearCache`) in `extension.js` so `ReloadXlet` applies `lib/*.js` updates live inside an active Wayland or X11 session without restarting Cinnamon.
+
 ## [1.4.0] - 2026-12-21
 
 ### Added

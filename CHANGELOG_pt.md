@@ -5,6 +5,21 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.5.0] - 2026-12-25
+
+### Adicionado
+- **Compatibilidade total nativa com sessões Wayland (`Meta.is_wayland_compositor()`):** Todos os recursos de navegação por mouse, teclado, touchpad, painel e rastreamento de janelas agora funcionam nativamente no Wayland sem iniciar o `x11InputHelper.py`.
+- **Toque duplo nativo na tecla `Super` no Wayland (`enableDoubleTapSuper`):** Integra-se aos atalhos `Super_L` / `Super_R` de applets de menu do Cinnamon (`menu@cinnamon.org`, `Cinnamenu@json` e atalhos personalizados) com fallback automático quando `Super` não estiver vinculado, fechando menus abertos via `global.menuStack` e abrindo a Visão de Janelas.
+- **Troca nativa de áreas com `Super + Scroll` no Wayland (`enableSuperScrollWorkspace`):** Utiliza uma camada transparente sob demanda no compositor ativada apenas enquanto `Super` está pressionada (zero polling em repouso), suportando roda discreta do mouse e rolagem suave do touchpad sem vazar eventos de rolagem para janelas Wayland ou XWayland abaixo do cursor.
+- **Correspondência de IDs de aplicativos Wayland na blacklist (`appBlacklist`):** Reconhece `app_id` reverso de janelas Wayland (`org.mozilla.firefox` ↔ `firefox`), `gtk_application_id`, `sandboxed_app_id` e IDs `.desktop`, além de `WM_CLASS`.
+
+### Corrigido
+- **Rolagem suave no seletor de áreas do painel no Wayland:** Adicionado tratamento de `Clutter.ScrollDirection.SMOOTH` com acumulação e intervalo de controle no indicador do painel.
+- **Detecção assíncrona de janelas recém-abertas no Wayland:** Conectados os sinais `shown` e `notify::wm-class` de `Meta.Window` para detectar com precisão aplicativos Wayland que iniciam já maximizados ou em tela cheia.
+- **Fechamento de menus de terceiros no toque duplo de `Super`:** Atualizado `_closeActivePanelMenus()` para fechar menus ativos em `global.menuStack` (corrigindo `Cinnamenu@json` e outros applets tanto no Wayland quanto no X11).
+- **Gestos em 2 estágios com animações desativadas:** Adicionado fallback sem animação em `TwoStageGestureManager` quando `Main.animations_enabled` está desativado e corrigida a recuperação ao cancelar o gesto Expo → Overview.
+- **Recarregamento ao vivo de `lib/*.js` via `ReloadXlet`:** Adicionada limpeza explícita do cache de sub-módulos GJS (`clearCache`) em `extension.js` para aplicar mudanças em `lib/*.js` na mesma sessão Wayland ou X11 sem reiniciar o Cinnamon.
+
 ## [1.4.0] - 2026-12-21
 
 ### Adicionado
