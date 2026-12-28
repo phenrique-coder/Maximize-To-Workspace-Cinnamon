@@ -5,6 +5,12 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.6.0] - 2026-12-28
+
+### Adicionado
+- **Indicador visual (OSD) de troca de área de trabalho integrado ao tema (`showWorkspaceSwitchOsd`):** Exibe uma mensagem centralizada na tela mostrando o nome da área de trabalho ativa, contador (`atual/total`) e indicadores de área estilizados com as classes nativas do tema do Cinnamon (`workspace-switch-osd`) ao alternar via `Super + Scroll` ou atalhos de teclado.
+- **Atalhos configuráveis com `Super + Tab` para trocar de área de trabalho (`switchWorkspaceShortcut`, `switchWorkspacePrevShortcut`):** Permite avançar (`Super+Tab` por padrão) ou voltar (`Shift+Super+Tab` por padrão) ciclicamente entre as áreas de trabalho pelo teclado, podendo personalizar ou limpar os atalhos nas configurações da extensão.
+
 ## [1.5.0] - 2026-12-25
 
 ### Adicionado
