@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-28
+
+### Added
+- **Theme-aware workspace switch OSD (`showWorkspaceSwitchOsd`):** Displays a centered, non-blocking on-screen indicator showing the active workspace name, position counter (`current/total`), and workspace dots styled with native Cinnamon theme classes (`workspace-switch-osd`) whenever switching workspaces via `Super + Scroll` or keyboard shortcuts.
+- **Configurable `Super + Tab` workspace switching shortcuts (`switchWorkspaceShortcut`, `switchWorkspacePrevShortcut`):** Cycle forward (`Super+Tab` by default) or backward (`Shift+Super+Tab` by default) through workspaces from the keyboard, with full customization or disable support in extension settings.
+
 ## [1.5.0] - 2026-12-25
 
 ### Added
