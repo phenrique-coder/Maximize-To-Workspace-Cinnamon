@@ -5,6 +5,13 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.6.1] - 2026-12-31
+
+### Corrigido
+- **Crash de sessão Wayland (`META_IS_WAYLAND_XDG_POPUP` / `SIGSEGV`) ao remover áreas de trabalho:** Impedido que `Main._removeWorkspace()` seja chamado de forma síncrona sobre a área de trabalho ativa ou em remoções em lote no mesmo tick, eliminando crashes do Muffin em `meta_workspace_activate_internal` ao fechar ou desmaximizar aplicativos com popups Wayland transitórios.
+- **Limpeza serializada de áreas vazias e rastreamento de áreas criadas pela extensão:** Substituídos múltiplos timers concorrentes no `WindowTracker` por um único timer debounced (250 ms no Wayland, 90 ms no X11), removida a retenção de referências `Meta.Window` após `unmanaged`, separada a ativação da área de retorno da remoção da área vazia e restringida a remoção automática às áreas criadas pela própria extensão.
+- **Remoção manual segura no painel e na Visão de Janelas (Overview):** Fechamento prévio de menus da bandeja e ocultação de tooltips antes da remoção pelo indicador do painel, troca prévia para uma área vizinha com remoção adiada tanto no `PanelIndicatorManager` quanto no `OverviewWorkspaceBar`, e guardas defensivas para atores em destruição nas miniaturas do Overview.
+
 ## [1.6.0] - 2026-12-28
 
 ### Adicionado

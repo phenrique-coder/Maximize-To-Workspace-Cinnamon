@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-31
+
+### Fixed
+- **Wayland compositor crash (`META_IS_WAYLAND_XDG_POPUP` / `SIGSEGV`) during workspace removal:** Prevented `Main._removeWorkspace()` from ever being invoked synchronously on the currently active workspace or in synchronous batch loops, eliminating Muffin `meta_workspace_activate_internal` crashes when closing/unmaximizing apps with transient Wayland popups.
+- **Serialized empty-workspace cleanup and extension-workspace tracking:** Replaced concurrent cleanup timers in `WindowTracker` with a single debounced timer (250 ms on Wayland, 90 ms on X11), stopped retaining unmanaged `Meta.Window` references across timer closures, separated return-workspace activation from workspace removal, and restricted automatic removal to workspaces created by the extension.
+- **Safe manual workspace removal in panel and Overview:** Closed active tray menus and hid tooltips before removing workspaces from the panel switcher, switched away from active workspaces before deferred removal in both `PanelIndicatorManager` and `OverviewWorkspaceBar`, and added defensive compositor-actor guards in Overview workspace previews.
+
 ## [1.6.0] - 2026-12-28
 
 ### Added
